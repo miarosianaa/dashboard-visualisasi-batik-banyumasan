@@ -82,5 +82,3 @@ Tampilan desktop:
 Tampilan ponsel:
 
 ![Tampilan ponsel](screenshot/dashboard-mobile.png)
-
-Mia Rosiana Santoso, 2311102204
