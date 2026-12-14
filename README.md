@@ -7,7 +7,7 @@ dapat langsung di-deploy sebagai situs statis (Vercel).
 
 ## Demo
 
-- **Dashboard (Vercel):** _(isi setelah deploy)_
+- **Dashboard (Vercel):** https://dashboard-batik-banyumasan.vercel.app
 - **Repository:** https://github.com/mirosianaa/dashboard-visualisasi-batik-banyumasan
 
 ## Dataset
@@ -85,6 +85,7 @@ Lalu buka <http://localhost:8000>.
 ## Deploy ke Vercel
 
 1. Buka [vercel.com](https://vercel.com), pilih **Add New → Project**, lalu import repository GitHub ini.
+   (Untuk auto-deploy setiap `git push`, hubungkan akun Vercel ke GitHub lebih dulu.)
 2. Framework preset: **Other** (situs statis), Build Command dan Output Directory dibiarkan kosong.
 3. Klik **Deploy**. Vercel akan menyajikan `index.html` sebagai halaman utama.
 
