@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard Visualisasi Data — Dataset Batik Banyumasan</title>
+<meta name="description" content="Dashboard visualisasi data dataset citra Batik Banyumasan (5.148 citra, 11 motif) menggunakan HTML, CSS, JavaScript, dan Chart.js." />
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BB</div>
+    <div>
+      <h1>Dashboard Batik Banyumasan</h1>
+      <p class="brand-sub">Visualisasi Dataset Citra &middot; HTML + CSS + JavaScript + Chart.js</p>
+    </div>
+  </div>
+  <div class="topbar-meta">
+    <span class="pill">11 motif</span>
+    <span class="pill">5.148 citra</span>
+    <span class="pill pill-accent">512 &times; 512 px</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro card">
+    <h2>Tentang Dataset</h2>
+    <p>
+      Dataset <strong>Batik Banyumasan</strong> berisi citra motif batik khas Banyumas yang dipakai untuk
+      penelitian klasifikasi motif dengan <em>transfer learning</em>. Terdiri dari
+      <strong>572 citra asli</strong> (52 citra per motif) dan <strong>4.576 citra hasil augmentasi</strong>
+      (8 teknik augmentasi Albumentations &times; 572 citra), sehingga totalnya <strong>5.148 citra</strong>
+      berukuran 512 &times; 512 piksel.
+    </p>
+    <p class="src">
+      Sumber data: <a href="https://data.mendeley.com/datasets/vsjrkhs9km/2" target="_blank" rel="noopener">Mendeley Data &mdash; Batik Banyumasan v2 (DOI: 10.17632/vsjrkhs9km.2)</a>.
+      Seluruh angka pada dashboard ini dihitung langsung dari berkas citra pada dataset.
+    </p>
+  </section>
+
+  <section class="kpis" id="kpis"><!-- diisi app.js --></section>
+
+  <section class="grid">
+
+    <article class="card chart-card span-2">
+      <div class="card-head">
+        <div>
+          <h3>Rata-rata Ukuran Berkas per Motif</h3>
+          <p class="card-sub">Bar Chart &mdash; satuan kilobyte (KB)</p>
+        </div>
+        <button class="btn" id="sortBtn" type="button">Urut: Abjad</button>
+      </div>
+      <div class="chart-box"><canvas id="barChart"></canvas></div>
+    </article>
+
+    <article class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>Komposisi Dataset</h3>
+          <p class="card-sub">Pie Chart &mdash; citra asli vs augmentasi</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="pieChart"></canvas></div>
+    </article>
+
+    <article class="card chart-card span-2">
+      <div class="card-head">
+        <div>
+          <h3>Distribusi Ukuran Berkas</h3>
+          <p class="card-sub">Line Chart &mdash; jumlah citra per rentang ukuran (KB)</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="lineChart"></canvas></div>
+    </article>
+
+    <article class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>Jenis Augmentasi</h3>
+          <p class="card-sub">Doughnut Chart &mdash; jumlah citra per teknik</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="doughnutChart"></canvas></div>
+    </article>
+
+    <article class="card chart-card span-3">
+      <div class="card-head">
+        <div>
+          <h3>Total Ukuran Dataset per Motif</h3>
+          <p class="card-sub">Horizontal Bar Chart &mdash; satuan megabyte (MB)</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="hbarChart"></canvas></div>
+    </article>
+
+    <article class="card chart-card span-3">
+      <div class="card-head">
+        <div>
+          <h3>Rentang Ukuran Berkas</h3>
+          <p class="card-sub">Bar Chart &mdash; ukuran terkecil &amp; terbesar per motif (KB)</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="rangeChart"></canvas></div>
+    </article>
+
+  </section>
+
+  <section class="card table-card">
+    <div class="card-head">
+      <div>
+        <h3>Tabel Ringkasan Dataset</h3>
+        <p class="card-sub">Angka diambil dari hasil pembacaan berkas citra</p>
+      </div>
+      <input type="search" id="search" class="search" placeholder="Cari motif&hellip;" aria-label="Cari motif" />
+    </div>
+    <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom.</p>
+    <div class="table-scroll">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th data-key="motif">Motif</th>
+            <th data-key="total" class="num">Total Citra</th>
+            <th data-key="asli" class="num">Citra Asli</th>
+            <th data-key="total_mb" class="num">Total Ukuran (MB)</th>
+            <th data-key="mean_kb" class="num">Rata-rata (KB)</th>
+            <th data-key="min_kb" class="num">Min (KB)</th>
+            <th data-key="max_kb" class="num">Maks (KB)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Dibuat untuk tugas Visualisasi Data &mdash; Pertemuan 14.</span>
+    <span>Data: Mendeley Data (DOI 10.17632/vsjrkhs9km.2)</span>
+  </footer>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
