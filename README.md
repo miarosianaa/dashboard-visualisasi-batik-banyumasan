@@ -1,42 +1,55 @@
 # Dashboard Batik Banyumasan
 
-Dashboard ini dibuat untuk memenuhi tugas mata kuliah Visualisasi Data pada pertemuan 14.
-Halaman menampilkan isi dataset batik Banyumasan yang digunakan pada penelitian skripsi penulis.
-Dashboard dibangun dengan HTML, CSS, JavaScript, dan Chart.js tanpa framework maupun proses build,
-sehingga dapat dijalankan sebagai situs statis.
+## Judul dan tujuan
 
-- Dashboard: https://dashboard-batik-banyumasan.vercel.app
-- Repositori: https://github.com/miarosianaa/dashboard-visualisasi-batik-banyumasan
+Judul: Dashboard Visualisasi Dataset Batik Banyumasan.
 
-## Dataset
+Dashboard ini bertujuan menampilkan ringkasan isi dataset Batik Banyumasan dalam bentuk grafik,
+sehingga jumlah citra per motif, perbandingan citra asli dengan hasil augmentasi, serta ukuran
+berkas dapat dilihat tanpa harus membuka folder dataset. Dashboard dibangun dengan HTML, CSS,
+JavaScript, dan Chart.js tanpa framework maupun proses build, dan dibuat untuk memenuhi tugas mata
+kuliah Visualisasi Data pada pertemuan 14.
+
+## Sumber dan deskripsi dataset
 
 Dataset yang digunakan adalah Batik Banyumasan v2 yang dipublikasikan di Mendeley Data dengan DOI
-[10.17632/vsjrkhs9km.2](https://data.mendeley.com/datasets/vsjrkhs9km/2). Dataset terdiri atas 11
-motif. Setiap motif memiliki 52 citra asli, kemudian ditambah hasil augmentasi dari 8 teknik
-sehingga berjumlah 468 berkas per motif. Total keseluruhan 5.148 citra berukuran 512 x 512 piksel
-dengan ukuran berkas sekitar 1 GB.
+[10.17632/vsjrkhs9km.2](https://data.mendeley.com/datasets/vsjrkhs9km/2). Dataset berisi citra motif
+batik khas Banyumas yang digunakan untuk penelitian klasifikasi motif dengan metode transfer
+learning.
 
-Motif yang tercakup: Angguran, Ayam Puger, Jahe Lumbon, Jahe Puger, Jahe Srimpang, Lumbon,
-Madu Bronto, Pring Sedapur, Puger Galar, Puger Telu Bal, dan Wit Lumbon.
+Dataset terdiri atas 11 motif, yaitu Angguran, Ayam Puger, Jahe Lumbon, Jahe Puger, Jahe Srimpang,
+Lumbon, Madu Bronto, Pring Sedapur, Puger Galar, Puger Telu Bal, dan Wit Lumbon. Setiap motif
+memiliki 52 citra asli, kemudian ditambah hasil augmentasi dari 8 teknik (ChannelShuffle,
+ElasticTransform, FDA, Flip, RandomGridShuffle, RandomRotate90, Sharpen, dan Transpose) sehingga
+berjumlah 468 berkas per motif. Total keseluruhan 5.148 citra berukuran 512 x 512 piksel dengan
+ukuran berkas sekitar 1 GB.
 
 Angka yang ditampilkan pada dashboard diperoleh dari pembacaan berkas citra, yaitu jumlah berkas
 dan ukuran berkas pada setiap motif. Hasil pembacaan disimpan pada `js/data.js` agar halaman tidak
 perlu memuat seluruh citra.
 
-## Visualisasi
+## Penjelasan visualisasi
 
-Dashboard memuat enam visualisasi:
+1. Bar chart rata-rata ukuran berkas per motif. Menampilkan rata-rata ukuran berkas setiap
+   motif dalam satuan KB. Nilai tertinggi pada Madu Bronto (232,1 KB) dan terendah pada Jahe
+   Srimpang (172,7 KB). Grafik dapat diurutkan berdasarkan abjad atau nilai.
+2. Pie chart komposisi dataset. Membandingkan jumlah citra asli dengan citra hasil augmentasi.
+   Citra asli berjumlah 572 (11,1%) dan citra augmentasi 4.576 (88,9%).
+3. Line chart sebaran ukuran berkas. Menunjukkan jumlah citra pada setiap rentang ukuran 50 KB,
+   dengan garis terpisah untuk seluruh citra, citra asli, dan citra augmentasi. Puncaknya berada
+   pada rentang 150 sampai 200 KB sebanyak 2.541 citra.
+4. Doughnut chart jenis augmentasi. Menampilkan jumlah citra untuk setiap teknik augmentasi.
+   Kedelapan teknik masing-masing menghasilkan 572 citra.
+5. Horizontal bar chart total ukuran per motif. Menampilkan total ukuran berkas setiap motif
+   dalam satuan MB. Ukuran terbesar pada Madu Bronto (106,1 MB) dan terkecil pada Jahe Srimpang
+   (78,9 MB).
+6. Grouped bar chart rentang ukuran berkas. Menampilkan ukuran berkas terkecil dan terbesar
+   pada setiap motif untuk melihat variasi ukuran di dalam satu motif.
 
-1. Bar chart rata-rata ukuran berkas per motif, dengan pilihan pengurutan berdasarkan abjad atau
-   nilai.
-2. Pie chart perbandingan jumlah citra asli dan citra hasil augmentasi.
-3. Line chart sebaran ukuran berkas, yaitu jumlah citra pada setiap rentang ukuran.
-4. Doughnut chart jumlah citra pada setiap teknik augmentasi.
-5. Horizontal bar chart total ukuran berkas setiap motif dalam satuan MB.
-6. Bar chart berdampingan yang menampilkan ukuran berkas terkecil dan terbesar setiap motif.
-
-Selain visualisasi tersebut, terdapat lima kartu ringkasan pada bagian atas halaman dan tabel yang
-dapat diurutkan melalui judul kolom serta disaring melalui kotak pencarian.
+Selain keenam visualisasi tersebut, terdapat lima kartu ringkasan pada bagian atas halaman yang
+memuat total citra, jumlah motif, jumlah citra asli, jumlah citra augmentasi, dan total ukuran
+dataset. Di bagian bawah terdapat tabel ringkasan yang dapat diurutkan melalui judul kolom serta
+disaring melalui kotak pencarian.
 
 ## Struktur berkas
 
@@ -63,11 +76,14 @@ python -m http.server 8000
 
 Kemudian buka http://localhost:8000.
 
-## Deployment
+## Tautan deployment
 
-Dashboard telah dideploy melalui Vercel dan dapat diakses pada tautan di bagian awal. Langkah
-deployment dilakukan dengan mengimpor repositori ini ke Vercel, memilih framework preset Other,
-serta mengosongkan build command dan output directory. Deployment juga dapat dilakukan melalui CLI:
+- Dashboard: https://dashboard-batik-banyumasan.vercel.app
+- Repositori: https://github.com/miarosianaa/dashboard-visualisasi-batik-banyumasan
+
+Dashboard dideploy melalui Vercel dengan cara mengimpor repositori ke Vercel, memilih framework
+preset Other, serta mengosongkan build command dan output directory. Deployment juga dapat
+dilakukan melalui CLI:
 
 ```bash
 npx vercel --prod
