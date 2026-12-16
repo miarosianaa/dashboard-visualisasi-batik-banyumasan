@@ -1,0 +1,8 @@
+Tugas Visualisasi Data - Pertemuan 14
+Dashboard Visualisasi Dataset Batik Banyumasan
+
+Link dashboard (Vercel):
+https://dashboard-batik-banyumasan.vercel.app
+
+Link repository GitHub:
+https://github.com/miarosianaa/dashboard-visualisasi-batik-banyumasan
