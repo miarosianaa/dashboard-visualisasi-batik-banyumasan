@@ -93,10 +93,6 @@ npx vercel --prod
 
 ## Tangkapan layar
 
-Tampilan desktop:
+![Dashboard Batik Banyumasan](screenshot/dashboard-desktop.png)
 
-![Tampilan desktop](screenshot/dashboard-desktop.png)
-
-Tampilan ponsel:
-
-![Tampilan ponsel](screenshot/dashboard-mobile.png)
+![Tampilan di ponsel](screenshot/dashboard-mobile.png)
