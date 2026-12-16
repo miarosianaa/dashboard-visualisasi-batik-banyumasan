@@ -1,5 +1,8 @@
 # Dashboard Batik Banyumasan
 
+- Dashboard: https://dashboard-batik-banyumasan.vercel.app
+- Repositori: https://github.com/miarosianaa/dashboard-visualisasi-batik-banyumasan
+
 ## Judul dan tujuan
 
 Judul: Dashboard Visualisasi Dataset Batik Banyumasan.
@@ -78,10 +81,9 @@ Kemudian buka http://localhost:8000.
 
 ## Tautan deployment
 
-- Dashboard: https://dashboard-batik-banyumasan.vercel.app
-- Repositori: https://github.com/miarosianaa/dashboard-visualisasi-batik-banyumasan
-
-Dashboard dideploy melalui Vercel dengan cara mengimpor repositori ke Vercel, memilih framework
+Dashboard dideploy melalui Vercel dan dapat diakses pada https://dashboard-batik-banyumasan.vercel.app,
+sedangkan source code tersimpan pada https://github.com/miarosianaa/dashboard-visualisasi-batik-banyumasan.
+Proses deployment dilakukan dengan mengimpor repositori ke Vercel, memilih framework
 preset Other, serta mengosongkan build command dan output directory. Deployment juga dapat
 dilakukan melalui CLI:
 
